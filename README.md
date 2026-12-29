@@ -141,5 +141,5 @@ You don't need an expensive GPU cluster to tailor Veylume to your workflow:
 
 ---
 
-## License
-Released under the [MIT License](LICENSE). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+## License & Contributing
+Released under the [MIT License](LICENSE). Contributions are welcome — whether you write them manually or build them using AI coding tools (Antigravity, Codex, Claude Code, Copilot, or your own local Ollama model). See [CONTRIBUTING.md](CONTRIBUTING.md) for the quick workflow and review checklist.
