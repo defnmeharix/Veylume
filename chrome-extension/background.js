@@ -5,13 +5,13 @@ chrome.sidePanel
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
-      id: 'fraudgpt-explain',
-      title: 'Ask FraudGPT: Explain "%s"',
+      id: 'veylume-explain',
+      title: 'Ask Veylume: Explain "%s"',
       contexts: ['selection'],
     })
     chrome.contextMenus.create({
-      id: 'fraudgpt-tamil',
-      title: 'Ask FraudGPT: Explain in Tamil',
+      id: 'veylume-tamil',
+      title: 'Ask Veylume: Explain in Tamil',
       contexts: ['selection'],
     })
   })
@@ -20,7 +20,7 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const selectedText = String(info.selectionText || '').trim().slice(0, 3000)
   if (!selectedText) return
-  const mode = info.menuItemId === 'fraudgpt-tamil' ? 'tamil' : 'explain'
+  const mode = info.menuItemId === 'veylume-tamil' ? 'tamil' : 'explain'
   await chrome.storage.session.set({
     pendingSelection: {
       mode,

@@ -15,8 +15,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true
-    localStorage.removeItem('fraudgpt_token')
-    localStorage.removeItem('fraudgpt_user')
+    localStorage.removeItem('veylume_token')
+    localStorage.removeItem('veylume_user')
     authApi.csrf()
       .then(() => authApi.me())
       .then(({ data }) => {

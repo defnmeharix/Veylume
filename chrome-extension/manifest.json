@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Veylume",
-  "version": "1.1.0",
-  "description": "Use your private Veylume AI assistant in Chrome Side Panel to chat, summarize webpages, explain selected text, and listen in Tamil or English.",
+  "version": "1.2.0",
+  "description": "Use your private Veylume AI assistant in Chrome Side Panel to chat, summarize webpages, run approval-gated browser actions, and save custom instructions.",
   "permissions": ["sidePanel", "activeTab", "scripting", "contextMenus", "storage"],
   "host_permissions": [
     "http://localhost:8080/*"

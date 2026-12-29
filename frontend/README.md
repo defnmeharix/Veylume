@@ -1,6 +1,6 @@
-# FraudGPT — Frontend
+# Veylume — Frontend
 
-React + Vite frontend for the FraudGPT workspace.
+React + Vite frontend for the Veylume workspace.
 
 ## Requirements
 - Node.js 18+

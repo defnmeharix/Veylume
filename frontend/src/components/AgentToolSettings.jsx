@@ -43,7 +43,7 @@ export default function AgentToolSettings({
     if (typeof window === 'undefined' || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return
     window.speechSynthesis.cancel()
     const isTamil = (preferences?.language || 'ta-IN') === 'ta-IN'
-    const sample = isTamil ? 'வணக்கம்! நான் FraudGPT.' : 'Hello! I am FraudGPT.'
+    const sample = isTamil ? 'வணக்கம்! நான் Veylume.' : 'Hello! I am Veylume.'
     const utterance = new SpeechSynthesisUtterance(sample)
     utterance.lang = isTamil ? 'ta-IN' : 'en-US'
     const selected = sortedVoices.find((voice) => voice.name === preferences?.voiceName)

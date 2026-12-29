@@ -1,4 +1,4 @@
-# FraudGPT frontend — backend integration
+# Veylume frontend — backend integration
 
 This frontend is aligned with the Spring Boot backend supplied for review.
 
@@ -17,14 +17,14 @@ Message roles are normalized because the backend serializes the Java enum as `US
 
 ## Backend features not present in the supplied backend
 
-The supplied backend has no project endpoints and no model-list endpoint. The frontend therefore does not call `/api/projects` or `/api/models`, which previously caused the initial workspace refresh to show Offline when the project request failed. The current backend configures one Ollama model in `application.properties` (`fraudgpt.ollama.model`), so the frontend displays that configured model rather than offering model choices that the backend does not honor.
+The supplied backend has no project endpoints and no model-list endpoint. The frontend therefore does not call `/api/projects` or `/api/models`, which previously caused the initial workspace refresh to show Offline when the project request failed. The current backend configures one Ollama model in `application.properties` (`veylume.ollama.model`), so the frontend displays that configured model rather than offering model choices that the backend does not honor.
 
 ## Run
 
 Terminal 1:
 ```bash
 cd backend
-export FRAUDGPT_JWT_SECRET="$(openssl rand -base64 32)"
+export VEYLUME_JWT_SECRET="$(openssl rand -base64 32)"
 ./mvnw spring-boot:run
 ```
 

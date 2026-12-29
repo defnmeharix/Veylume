@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, MicOff, Paperclip, Square } from 'lucide-react'
 
-const MIC_GUIDE_SEEN_KEY = 'fraudgpt_mic_guide_seen'
-const VOICE_LOCALE_KEY = 'fraudgpt_voice_locale'
+const MIC_GUIDE_SEEN_KEY = 'veylume_mic_guide_seen'
+const VOICE_LOCALE_KEY = 'veylume_voice_locale'
 
 function deniedHelpMessage() {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
@@ -139,7 +139,7 @@ export default function ChatInput({
   const beginRecognition = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!SpeechRecognition) {
-      setSpeechError('Voice input is not supported in this browser. Open FraudGPT in Chrome or Safari.')
+      setSpeechError('Voice input is not supported in this browser. Open Veylume in Chrome or Safari.')
       return
     }
 
@@ -228,11 +228,11 @@ export default function ChatInput({
     }
     setSpeechError('')
     if (!isSecureContextOk) {
-      setSpeechError('Voice commands require HTTPS. Open FraudGPT from the secure Tailscale URL.')
+      setSpeechError('Voice commands require HTTPS. Open Veylume from the secure Tailscale URL.')
       return
     }
     if (!speechSupported) {
-      setSpeechError('Voice input is not supported in this browser. Please open FraudGPT in Chrome or Safari.')
+      setSpeechError('Voice input is not supported in this browser. Please open Veylume in Chrome or Safari.')
       return
     }
 

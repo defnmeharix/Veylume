@@ -751,7 +751,7 @@ export default function Workspace() {
                 <div className="eyebrow">LOCAL AGENT · APPROVAL REQUIRED</div>
                 <h1>Plan a task.<br /><span>Review before acting.</span></h1>
                 <p className="welcome-copy">
-                  FraudGPT uses your selected local Ollama model to plan tasks. {agentTools.some((tool) => tool.enabled)
+                  Veylume uses your selected local Ollama model to plan tasks. {agentTools.some((tool) => tool.enabled)
                     ? `${agentTools.filter((tool) => tool.enabled).length} local tool(s) enabled. Every action waits for your approval.`
                     : 'No tools are enabled. Open Settings to choose which registered local tools the agent can use.'}
                 </p>

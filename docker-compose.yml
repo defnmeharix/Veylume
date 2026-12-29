@@ -4,15 +4,15 @@ services:
     container_name: veylume-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: fraudgpt
-      POSTGRES_USER: fraudgpt_app
+      POSTGRES_DB: veylume
+      POSTGRES_USER: veylume_app
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
       - veylume_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fraudgpt_app -d fraudgpt"]
+      test: ["CMD-SHELL", "pg_isready -U veylume_app -d veylume"]
       interval: 5s
       timeout: 5s
       retries: 10

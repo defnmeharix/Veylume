@@ -36,12 +36,12 @@ if [ ! -f "$JAR_PATH" ]; then
   exit 1
 fi
 
-export FRAUDGPT_FRONTEND_DIR="$ROOT_DIR/frontend/dist"
+export VEYLUME_FRONTEND_DIR="$ROOT_DIR/frontend/dist"
 export SPRING_WEB_RESOURCES_STATIC_LOCATIONS="classpath:/static/,file:${ROOT_DIR}/frontend/dist/"
-export FRAUDGPT_CORS_ALLOWED_ORIGINS="${FRAUDGPT_CORS_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}"
-export FRAUDGPT_AUTH_COOKIE_SECURE="${FRAUDGPT_AUTH_COOKIE_SECURE:-false}"
-export FRAUDGPT_OLLAMA_MODEL="${FRAUDGPT_OLLAMA_MODEL:-qwen3.5:4b}"
+export VEYLUME_CORS_ALLOWED_ORIGINS="${VEYLUME_CORS_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}"
+export VEYLUME_AUTH_COOKIE_SECURE="${VEYLUME_AUTH_COOKIE_SECURE:-false}"
+export VEYLUME_OLLAMA_MODEL="${VEYLUME_OLLAMA_MODEL:-qwen3.5:4b}"
 
 echo "Starting Veylume on http://localhost:8080 (Ctrl+C to stop)"
-echo "Model: $FRAUDGPT_OLLAMA_MODEL"
+echo "Model: $VEYLUME_OLLAMA_MODEL"
 exec java -jar "$JAR_PATH"

@@ -2,7 +2,7 @@
 
 **Your private AI assistant. Your computer. Zero cloud. Free forever.**
 
-> *Open-source release of the FraudGPT PoC by Mohamed Meharish J — licensed under the [MIT License](LICENSE).*
+> *100% open-source, self-hosted AI workspace — licensed under the [MIT License](LICENSE).*
 
 Veylume is a self-hosted, full-stack AI chat and workspace interface powered by **[Ollama](https://ollama.com)**. Run open-weight AI models directly on your own laptop or desktop with private user accounts, saved chat history in your own local PostgreSQL database, drag-and-drop document/ZIP analysis, Tamil/Tanglish & English voice, safe web search tools, temporary Guest Mode, and a Chrome Side Panel extension.
 
@@ -15,7 +15,7 @@ When you run Veylume locally:
 - **No cloud AI servers:** Your prompts, answers, code, and uploaded files are processed **strictly on your own hardware** via Ollama — never sent to OpenAI, NVIDIA, Meta, Anthropic, or any third-party inference API.
 - **No subscriptions or usage caps:** Completely free after downloading a model.
 - **Local database storage:** Accounts, conversations, projects, and document metadata live inside **your own PostgreSQL 17 database** on `127.0.0.1:5432` (never shared externally).
-- **Private document storage:** Uploaded files are saved under `~/.fraudgpt/documents/user-<id>/` with owner-only permissions (`0700`/`0600`), and secrets inside ZIP files (`.env`, `*.pem`, `*.key`, etc.) are automatically skipped.
+- **Private document storage:** Uploaded files are saved under `~/.veylume/documents/user-<id>/` with owner-only permissions (`0700`/`0600`), and secrets inside ZIP files (`.env`, `*.pem`, `*.key`, etc.) are automatically skipped.
 - **Guest Mode option:** Try chatting instantly with **no account** — guest chats stay strictly in browser memory and disappear when the tab closes.
 - **Security built in:** BCrypt passwords, `HttpOnly` + `SameSite=Strict` JWT cookies with token-version revocation, XOR-masked CSRF protection, rate limiting, per-user query isolation, and SSRF-hardened web agent tools.
 
@@ -42,11 +42,21 @@ When you run Veylume locally:
 
 ## Quick Start (One-Command Local Setup)
 
+### One-Line Terminal Install (Easiest!)
+**macOS & Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/defnmeharix/Veylume/main/install.sh | bash
+```
+**Or download the ZIP & double-click:**
+- **macOS:** double-click **`Start-Veylume.command`**
+- **Windows:** double-click **`Start-Veylume.bat`**
+
+### Manual Quick Start
 ### Prerequisites
 - **Java 21** — https://adoptium.net/
 - **Node.js 18+** (includes `npm`) — https://nodejs.org/
 - **Docker Desktop** *(recommended — automatically runs your local PostgreSQL 17 database)* — https://www.docker.com/
-  - *No Docker?* You can install PostgreSQL 17 natively and create database `fraudgpt` with user `fraudgpt_app` matching `DB_PASSWORD` in `.env`.
+  - *No Docker?* You can install PostgreSQL 17 natively and create database `veylume` with user `veylume_app` matching `DB_PASSWORD` in `.env`.
 
 ### macOS & Linux
 ```bash
@@ -79,7 +89,7 @@ Open **http://localhost:8080** in your browser!
 1. Detects your **system RAM** and suggests the right Ollama model (you can press Enter or type any other Ollama model).
 2. Installs **Ollama** if it isn't already installed (with your confirmation).
 3. Downloads your chosen model locally.
-4. Generates a fresh `.env` file with unique random `DB_PASSWORD` and `FRAUDGPT_JWT_SECRET` (`chmod 600 .env`, ignored by Git).
+4. Generates a fresh `.env` file with unique random `DB_PASSWORD` and `VEYLUME_JWT_SECRET` (`chmod 600 .env`, ignored by Git).
 5. Starts your local **PostgreSQL 17** database via `docker-compose.yml` (persistent volume `veylume_pgdata` bound strictly to `127.0.0.1:5432`).
 6. Builds the **React + Vite frontend** and **Spring Boot backend** so everything runs together from a single local URL (`http://localhost:8080`).
 
@@ -117,8 +127,8 @@ You don't need an expensive GPU cluster to tailor Veylume to your workflow:
 ---
 
 ## Managing Your Local Data
-- **Where chats live:** Inside the Docker volume `veylume_pgdata` (or your native PostgreSQL `fraudgpt` database).
-- **Where uploaded files live:** `~/.fraudgpt/documents/user-<id>/`.
+- **Where chats live:** Inside the Docker volume `veylume_pgdata` (or your native PostgreSQL `veylume` database).
+- **Where uploaded files live:** `~/.veylume/documents/user-<id>/`.
 - **Stop PostgreSQL:** `docker compose down` *(keeps your saved chats)*.
 - **Reset all local chats (destructive):** `docker compose down -v`.
 
@@ -137,7 +147,7 @@ You don't need an expensive GPU cluster to tailor Veylume to your workflow:
 └── LICENSE               # MIT
 ```
 
-> **Note for developers:** For backward compatibility with existing setups and databases, internal Java packages and the default database/secret env variable names currently retain their original `fraudgpt` identifiers. See [`backend/.env.example`](backend/.env.example) for all configuration options.
+> **Note for developers:** See [`backend/.env.example`](backend/.env.example) for all configuration options.
 
 ---
 

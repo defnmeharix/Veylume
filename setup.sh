@@ -63,7 +63,24 @@ echo ""
 read -r -p "Use model [$DEFAULT_MODEL]? (Press Enter to accept or type any Ollama model): " USER_MODEL
 MODEL="${USER_MODEL:-$DEFAULT_MODEL}"
 
-# 3. Check required tools
+# 3. Check & optionally install required tools
+OS_NAME_CHECK="$(uname -s)"
+if ! command -v java >/dev/null 2>&1 && [ "$OS_NAME_CHECK" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
+  read -r -p "Java 21 not found. Install via Homebrew now? [Y/n]: " INSTALL_JAVA
+  INSTALL_JAVA="${INSTALL_JAVA:-Y}"
+  if [[ "$INSTALL_JAVA" =~ ^[Yy]$ ]]; then
+    brew install openjdk@21
+    export PATH="/opt/homebrew/opt/openjdk@21/bin:/usr/local/opt/openjdk@21/bin:$PATH"
+  fi
+fi
+if ! command -v node >/dev/null 2>&1 && [ "$OS_NAME_CHECK" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
+  read -r -p "Node.js not found. Install via Homebrew now? [Y/n]: " INSTALL_NODE
+  INSTALL_NODE="${INSTALL_NODE:-Y}"
+  if [[ "$INSTALL_NODE" =~ ^[Yy]$ ]]; then
+    brew install node
+  fi
+fi
+
 missing=0
 if ! command -v java >/dev/null 2>&1; then
   echo "MISSING: Java 21 is required. Install from https://adoptium.net/"
@@ -120,10 +137,10 @@ if [ ! -f "$ROOT_DIR/.env" ]; then
   cat > "$ROOT_DIR/.env" <<EOF
 # Auto-generated local secrets — NEVER commit this file.
 DB_PASSWORD=${DB_PASS}
-FRAUDGPT_JWT_SECRET=${JWT_SECRET}
-FRAUDGPT_OLLAMA_MODEL=${MODEL}
-FRAUDGPT_CORS_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
-FRAUDGPT_AUTH_COOKIE_SECURE=false
+VEYLUME_JWT_SECRET=${JWT_SECRET}
+VEYLUME_OLLAMA_MODEL=${MODEL}
+VEYLUME_CORS_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
+VEYLUME_AUTH_COOKIE_SECURE=false
 EOF
   chmod 600 "$ROOT_DIR/.env"
   echo "Created .env with fresh local secrets (permissions 600)."
@@ -137,7 +154,7 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   docker compose up -d db
   echo "Waiting for PostgreSQL to be ready..."
   for i in $(seq 1 20); do
-    if docker exec veylume-postgres pg_isready -U fraudgpt_app -d fraudgpt >/dev/null 2>&1; then
+    if docker exec veylume-postgres pg_isready -U veylume_app -d veylume >/dev/null 2>&1; then
       echo "PostgreSQL is ready!"
       break
     fi
@@ -146,7 +163,7 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
 else
   echo ""
   echo "NOTE: Docker is not running. Make sure you have local PostgreSQL 17 running:"
-  echo "  Database: fraudgpt | User: fraudgpt_app | Host: 127.0.0.1:5432"
+  echo "  Database: veylume | User: veylume_app | Host: 127.0.0.1:5432"
   echo "  Password: matches DB_PASSWORD in your .env file"
 fi
 

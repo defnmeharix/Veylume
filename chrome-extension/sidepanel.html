@@ -27,11 +27,30 @@
       </div>
     </header>
 
-    <div class="notice">
+    <div class="mode-bar">
+      <button type="button" id="chatModeBtn" class="mode-btn active">Chat</button>
+      <button type="button" id="agentModeBtn" class="mode-btn">Browser Agent</button>
+      <button type="button" id="rulesBtn" class="mode-btn rules-toggle">Instructions</button>
+    </div>
+
+    <div id="rulesDrawer" class="rules-drawer" hidden>
+      <label for="rulesInput">Custom instructions / SOP (saved locally in Chrome)</label>
+      <textarea
+        id="rulesInput"
+        rows="4"
+        placeholder="Example: Always answer briefly in bullet points. For email drafts, use a polite professional tone and sign as Meharish."
+      ></textarea>
+      <div class="rules-actions">
+        <small id="rulesStatus">Stored only on this browser.</small>
+        <button type="button" id="saveRulesBtn" class="btn-save-rules">Save</button>
+      </div>
+    </div>
+
+    <div id="modeNotice" class="notice">
       Temporary browser session — page text is only read when you click an action below.
     </div>
 
-    <div class="quick-actions">
+    <div class="quick-actions" id="chatQuickActions">
       <button type="button" data-action="summarize">Summarize page</button>
       <button type="button" data-action="bullets">Key points</button>
       <button type="button" data-action="tamil">Explain in Tamil</button>
@@ -40,7 +59,7 @@
 
     <main id="chatLog" class="chat-log">
       <div class="empty-state">
-        Open any webpage and tap <strong>Summarize page</strong>, or ask anything below.
+        Open any webpage and tap <strong>Summarize page</strong>, or switch to <strong>Browser Agent</strong> to command actions with your approval.
       </div>
     </main>
 
@@ -53,7 +72,7 @@
         placeholder="Ask Veylume about this page or anything…"
       ></textarea>
       <div class="composer-actions">
-        <label class="attach-toggle">
+        <label class="attach-toggle" id="includePageLabel">
           <input type="checkbox" id="includePage" />
           Include current page text
         </label>

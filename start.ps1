@@ -14,11 +14,11 @@ Get-Content ".env" | ForEach-Object {
 
 $root = (Get-Location).Path -replace "\\", "/"
 $env:SPRING_WEB_RESOURCES_STATIC_LOCATIONS = "classpath:/static/,file:$root/frontend/dist/"
-if (-not $env:FRAUDGPT_CORS_ALLOWED_ORIGINS) {
-    $env:FRAUDGPT_CORS_ALLOWED_ORIGINS = "http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173"
+if (-not $env:VEYLUME_CORS_ALLOWED_ORIGINS) {
+    $env:VEYLUME_CORS_ALLOWED_ORIGINS = "http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173"
 }
-if (-not $env:FRAUDGPT_AUTH_COOKIE_SECURE) {
-    $env:FRAUDGPT_AUTH_COOKIE_SECURE = "false"
+if (-not $env:VEYLUME_AUTH_COOKIE_SECURE) {
+    $env:VEYLUME_AUTH_COOKIE_SECURE = "false"
 }
 
 Write-Host "Starting Veylume on http://localhost:8080 (Ctrl+C to stop)" -ForegroundColor Green

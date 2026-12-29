@@ -81,10 +81,10 @@ if (-not (Test-Path ".env")) {
     @"
 # Auto-generated local secrets — NEVER commit this file.
 DB_PASSWORD=$dbPass
-FRAUDGPT_JWT_SECRET=$jwtSecret
-FRAUDGPT_OLLAMA_MODEL=$model
-FRAUDGPT_CORS_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
-FRAUDGPT_AUTH_COOKIE_SECURE=false
+VEYLUME_JWT_SECRET=$jwtSecret
+VEYLUME_OLLAMA_MODEL=$model
+VEYLUME_CORS_ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
+VEYLUME_AUTH_COOKIE_SECURE=false
 "@ | Set-Content -Path ".env" -Encoding UTF8
     Write-Host "Created .env with fresh local secrets."
 } else {
