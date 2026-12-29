@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Archives and local database dumps
+*.zip
+*.tar.gz
+*.tgz
+*.sql
+*.sqlite
+*.db
+
+# Node / React / Vite
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Java / Maven / Spring Boot
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Temporary files
+*.tmp
+*.swp
+*.bak

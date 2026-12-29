@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veylume</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">;)</span>
+        <div class="brand-text">
+          <strong>Veylume</strong>
+          <small>by Meharish</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="modelSelect" title="AI model"></select>
+        <a
+          class="open-full"
+          href="http://localhost:8080/#/login"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open full Veylume workspace"
+        >Full ↗</a>
+      </div>
+    </header>
+
+    <div class="notice">
+      Temporary browser session — page text is only read when you click an action below.
+    </div>
+
+    <div class="quick-actions">
+      <button type="button" data-action="summarize">Summarize page</button>
+      <button type="button" data-action="bullets">Key points</button>
+      <button type="button" data-action="tamil">Explain in Tamil</button>
+      <button type="button" id="clearBtn">Clear</button>
+    </div>
+
+    <main id="chatLog" class="chat-log">
+      <div class="empty-state">
+        Open any webpage and tap <strong>Summarize page</strong>, or ask anything below.
+      </div>
+    </main>
+
+    <div id="errorBar" class="error-bar" hidden></div>
+
+    <footer class="composer">
+      <textarea
+        id="promptInput"
+        rows="2"
+        placeholder="Ask Veylume about this page or anything…"
+      ></textarea>
+      <div class="composer-actions">
+        <label class="attach-toggle">
+          <input type="checkbox" id="includePage" />
+          Include current page text
+        </label>
+        <button type="button" id="stopBtn" class="btn-stop" hidden>Stop</button>
+        <button type="button" id="sendBtn" class="btn-send">Send</button>
+      </div>
+    </footer>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
